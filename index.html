@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#2BB673">
-    <title>مِرسال MIRSAL — رسائلك الجامعية. في مكان واحد.</title>
+    <meta name="theme-color" content="#0E1613">
+    <title>مِرسال</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23F5FAF1'/%3E%3Cpath d='M88 34A42 42 0 1 0 82 95L98 99L93 83A41.8 41.8 0 0 0 94 56' fill='none' stroke='%232BB673' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='97' cy='35' r='7.5' fill='%2386C242'/%3E%3Cpath d='M98 49A42 42 0 0 1 99 84' fill='none' stroke='%2386C242' stroke-width='8.5' stroke-linecap='round'/%3E%3C/svg%3E">
 
     <!-- تحميل Tailwind CSS للتنسيق المتجاوب -->
@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <script>
-        // إعداد نظام الألوان والخطوط العصرية وفق هوية مِرسال MIRSAL وتفعيل الدارك مود عبر الكلاس
+        // إعداد نظام الألوان والخطوط العصرية وفق هوية مِرسال MIRSAL مع تثبيت الدارك مود دائماً
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -41,15 +41,8 @@
             }
         };
 
-        // تطبيق الوضع الداكن المحفوظ مسبقاً قبل الرسم لتجنب الوميض
-        (function initSavedTheme() {
-            try {
-                const savedTheme = localStorage.getItem('mirsal_theme_mode');
-                if (savedTheme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                }
-            } catch (_) {}
-        })();
+        // ضمان بقاء كلاس dark مفعلاً دائماً وإلغاء المود الفاتح
+        document.documentElement.classList.add('dark');
     </script>
 
     <style>
@@ -60,27 +53,106 @@
             font-feature-settings: "kern" 1;
         }
 
-        body {
-            background-color: #F5FAF1;
+        body,
+        html.dark body {
+            background-color: #0E1613;
             background-image:
-                radial-gradient(at 10% 8%, rgba(43, 182, 115, 0.11) 0px, transparent 48%),
-                radial-gradient(at 90% 15%, rgba(134, 194, 66, 0.11) 0px, transparent 46%),
-                radial-gradient(at 80% 90%, rgba(43, 182, 115, 0.08) 0px, transparent 50%);
+                radial-gradient(at 12% 10%, rgba(43, 182, 115, 0.16) 0px, transparent 48%),
+                radial-gradient(at 88% 14%, rgba(134, 194, 66, 0.10) 0px, transparent 46%),
+                radial-gradient(at 80% 90%, rgba(43, 182, 115, 0.12) 0px, transparent 50%);
+            color: #E6F0EC;
             padding-top: max(0.85rem, env(safe-area-inset-top));
             padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
             padding-left: max(0.75rem, env(safe-area-inset-left));
             padding-right: max(0.75rem, env(safe-area-inset-right));
-            transition: background-color 220ms ease, color 220ms ease;
         }
 
-        /* تنسيق الوضع الداكن المتناسق مع هوية مِرسال */
-        html.dark body {
-            background-color: #0E1613;
-            background-image:
-                radial-gradient(at 12% 10%, rgba(43, 182, 115, 0.14) 0px, transparent 48%),
-                radial-gradient(at 88% 14%, rgba(134, 194, 66, 0.09) 0px, transparent 46%),
-                radial-gradient(at 80% 90%, rgba(43, 182, 115, 0.1) 0px, transparent 50%);
-            color: #E6F0EC;
+        /* تثبيت ألوان العناصر والبطاقات والحقول على الدارك مود بالكامل */
+        main {
+            background-color: rgba(18, 30, 25, 0.96) !important;
+            border-color: rgba(43, 182, 115, 0.24) !important;
+            color: #E6F0EC !important;
+        }
+
+        header {
+            background-color: rgba(16, 27, 23, 0.96) !important;
+            border-color: rgba(43, 182, 115, 0.2) !important;
+            color: #E6F0EC !important;
+        }
+
+        section[aria-label="المستلمون وجهات الاتصال"] {
+            background-color: rgba(21, 35, 30, 0.85) !important;
+            border-color: rgba(43, 182, 115, 0.22) !important;
+        }
+
+        #addContactPanel {
+            background-color: #14221D !important;
+            border-color: rgba(43, 182, 115, 0.28) !important;
+            color: #E6F0EC !important;
+        }
+
+        input,
+        textarea {
+            background-color: #0F1A16 !important;
+            border-color: rgba(43, 182, 115, 0.26) !important;
+            color: #F2F8F5 !important;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #7E9A8E !important;
+        }
+
+        input:focus,
+        textarea:focus {
+            background-color: #12201B !important;
+            border-color: #2BB673 !important;
+        }
+
+        label,
+        h1,
+        h2 {
+            color: #ECF5F0 !important;
+        }
+
+        #savedContactsList > div {
+            background-color: #13211C !important;
+            border-color: rgba(43, 182, 115, 0.24) !important;
+            color: #E6F0EC !important;
+        }
+
+        #savedContactsList > div p.text-slate-600 {
+            color: #9BB8AC !important;
+        }
+
+        #toggleSelectAllBtn,
+        #toggleAddContactBtn,
+        #clearAllContactsBtn {
+            background-color: #13211C !important;
+            border-color: rgba(43, 182, 115, 0.3) !important;
+        }
+
+        #toggleSelectAllBtn,
+        #toggleAddContactBtn {
+            color: #DCECE4 !important;
+        }
+
+        #proofModal > div {
+            background-color: #121E19 !important;
+            border-color: rgba(43, 182, 115, 0.28) !important;
+            color: #E6F0EC !important;
+        }
+
+        #proofModal > div > div:first-child,
+        #proofModal .bg-\[\#F5FAF1\]\/75 {
+            background-color: #172721 !important;
+            border-color: rgba(43, 182, 115, 0.2) !important;
+        }
+
+        #proofRecipients {
+            background-color: #0E1714 !important;
+            border-color: rgba(43, 182, 115, 0.25) !important;
+            color: #E6F0EC !important;
         }
 
         /* منع التكبير التلقائي في متصفحات الجوال عند التركيز على الحقول */
@@ -145,53 +217,36 @@
         }
     </style>
 </head>
-<body class="min-h-[100dvh] flex items-center justify-center sm:py-6 font-sans text-[#26333D] antialiased">
+<body class="dark min-h-[100dvh] flex items-center justify-center sm:py-6 font-sans text-[#E6F0EC] antialiased">
 
-    <main class="w-full max-w-[620px] bg-white/95 backdrop-blur-md rounded-3xl shadow-[0_24px_54px_-16px_rgba(38,51,61,0.12),0_4px_16px_-4px_rgba(43,182,115,0.08)] border border-slate-200/80 overflow-hidden my-auto">
+    <main class="w-full max-w-[620px] bg-[#121E19]/95 backdrop-blur-md rounded-3xl shadow-[0_24px_54px_-16px_rgba(0,0,0,0.65),0_4px_16px_-4px_rgba(43,182,115,0.14)] border border-[#2BB673]/25 overflow-hidden my-auto">
 
-        <!-- ترويسة عصرية بهوية مِرسال MIRSAL -->
-        <header class="bg-white/95 border-b border-slate-200/80 px-5 py-5 sm:px-7 sm:py-6 text-[#26333D] relative overflow-hidden">
-            <div class="absolute -top-14 -right-12 w-44 h-44 bg-[#2BB673]/12 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-16 -left-10 w-44 h-44 bg-[#86C242]/15 rounded-full blur-2xl pointer-events-none"></div>
+        <!-- ترويسة عصرية بهوية مِرسال MIRSAL (وضع داكن دائم) -->
+        <header class="bg-[#101B17]/95 border-b border-[#2BB673]/20 px-5 py-5 sm:px-7 sm:py-6 text-[#E6F0EC] relative overflow-hidden">
+            <div class="absolute -top-14 -right-12 w-44 h-44 bg-[#2BB673]/14 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-10 w-44 h-44 bg-[#86C242]/12 rounded-full blur-2xl pointer-events-none"></div>
             <div class="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-l from-[#2BB673]/75 via-[#86C242]/80 to-[#2BB673]/75"></div>
 
             <div class="flex items-center justify-between gap-3 text-right relative z-10">
                 <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
                     <!-- أيقونة مِرسال المدمجة -->
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F5FAF1] border border-[#2BB673]/25 flex items-center justify-center shrink-0 shadow-xs p-1.5">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#172721] border border-[#2BB673]/30 flex items-center justify-center shrink-0 shadow-xs p-1.5">
                         <svg viewBox="0 0 128 128" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="أيقونة مِرسال">
-                            <rect width="128" height="128" rx="28" fill="#F5FAF1"/>
+                            <rect width="128" height="128" rx="28" fill="#172721"/>
                             <path d="M88 34A42 42 0 1 0 82 95L98 99L93 83A41.8 41.8 0 0 0 94 56" stroke="#2BB673" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
                             <circle cx="97" cy="35" r="7.5" fill="#86C242"/>
                             <path d="M98 49A42 42 0 0 1 99 84" stroke="#86C242" stroke-width="8.5" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#26333D] dark:text-[#D8EADF] bg-[#F5FAF1] dark:bg-[#172620] border border-[#2BB673]/25 dark:border-[#2BB673]/35 px-2.5 py-0.5 rounded-full mb-1">
+                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D8EADF] bg-[#172620] border border-[#2BB673]/35 px-2.5 py-0.5 rounded-full mb-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#86C242]"></span>
                             <span>MIRSAL</span>
                         </div>
-                        <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#26333D] dark:text-white leading-snug truncate">مِرسال</h1>
-                        <p class="text-xs sm:text-sm font-medium text-[#26333D]/75 dark:text-[#B9CFC5] truncate">رسائلك الجامعية. في مكان واحد.</p>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug truncate">مِرسال</h1>
+                        <p class="text-xs sm:text-sm font-medium text-[#B9CFC5] truncate">رسائلك الجامعية في مكان واحد.</p>
                     </div>
                 </div>
-
-                <!-- زر تبديل الوضع الداكن (Dark Mode) -->
-                <button
-                    type="button"
-                    id="darkModeToggleBtn"
-                    aria-pressed="false"
-                    aria-label="تبديل الوضع الداكن"
-                    class="btn-interactive shrink-0 min-h-[42px] px-3.5 py-2 rounded-full bg-[#F5FAF1] dark:bg-[#172620] hover:bg-[#2BB673] dark:hover:bg-[#2BB673] text-[#26333D] dark:text-[#E6F0EC] hover:text-white border border-slate-200 dark:border-[#2BB673]/30 hover:border-[#2BB673] flex items-center gap-2 text-xs font-bold cursor-pointer touch-manipulation"
-                >
-                    <svg id="sunIcon" class="hidden w-4 h-4 text-[#86C242]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                    </svg>
-                    <svg id="moonIcon" class="w-4 h-4 text-[#229A60] group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                    </svg>
-                    <span id="darkModeLabel">داكن</span>
-                </button>
             </div>
         </header>
 
@@ -263,7 +318,7 @@
                             <input
                                 type="text"
                                 id="newContactName"
-                                placeholder="الاسم أو الصفة (اختياري)"
+                                placeholder="الاسم"
                                 class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F5FAF1]/60 border border-slate-200 rounded-xl text-base sm:text-sm text-[#26333D] focus:bg-white focus:border-[#2BB673] focus:ring-2 focus:ring-[#2BB673]/20 outline-none transition-all placeholder:text-slate-400"
                             >
                             <input
@@ -310,7 +365,7 @@
                             inputmode="email"
                             autocapitalize="none"
                             autocorrect="off"
-                            placeholder="أو اكتب بريداً إلكترونياً يدوياً (افصل بفاصلة لعدة إيميلات)..."
+                            placeholder="name@kau.edu.sa"
                             class="w-full min-h-[48px] pr-11 pl-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-left text-[#26333D] focus:ring-2 focus:ring-[#2BB673]/20 focus:border-[#2BB673] outline-none transition-all placeholder:text-slate-400 placeholder:text-right"
                         >
                     </div>
@@ -504,10 +559,6 @@
             const savedContactsWrapper = document.getElementById('savedContactsWrapper');
             const savedContactsList = document.getElementById('savedContactsList');
             const manualToInput = document.getElementById('to');
-            const darkModeToggleBtn = document.getElementById('darkModeToggleBtn');
-            const darkModeLabel = document.getElementById('darkModeLabel');
-            const sunIcon = document.getElementById('sunIcon');
-            const moonIcon = document.getElementById('moonIcon');
 
             let savedContacts = [];
             let selectedEmails = new Set();
@@ -702,25 +753,6 @@
 
                 updateSelectionUI();
             }
-
-            // مزامنة حالة زر وأيقونات الوضع الداكن وحفظها في localStorage
-            function syncDarkModeUI(isDark) {
-                document.documentElement.classList.toggle('dark', isDark);
-                darkModeToggleBtn.setAttribute('aria-pressed', String(isDark));
-                darkModeLabel.textContent = isDark ? 'فاتح' : 'داكن';
-                sunIcon.classList.toggle('hidden', !isDark);
-                moonIcon.classList.toggle('hidden', isDark);
-                try {
-                    localStorage.setItem('mirsal_theme_mode', isDark ? 'dark' : 'light');
-                } catch (_) {}
-            }
-
-            syncDarkModeUI(document.documentElement.classList.contains('dark'));
-
-            darkModeToggleBtn.addEventListener('click', () => {
-                const nextDark = !document.documentElement.classList.contains('dark');
-                syncDarkModeUI(nextDark);
-            });
 
             // فتح وإغلاق لوحة إضافة جهة اتصال
             function setAddContactPanelOpen(isOpen) {
