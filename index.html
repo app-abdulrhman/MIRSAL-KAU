@@ -16,8 +16,9 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <script>
-        // إعداد نظام الألوان والخطوط العصرية وفق هوية مِرسال MIRSAL
+        // إعداد نظام الألوان والخطوط العصرية وفق هوية مِرسال MIRSAL وتفعيل الدارك مود عبر الكلاس
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -39,6 +40,16 @@
                 }
             }
         };
+
+        // تطبيق الوضع الداكن المحفوظ مسبقاً قبل الرسم لتجنب الوميض
+        (function initSavedTheme() {
+            try {
+                const savedTheme = localStorage.getItem('mirsal_theme_mode');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {}
+        })();
     </script>
 
     <style>
@@ -59,6 +70,17 @@
             padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
             padding-left: max(0.75rem, env(safe-area-inset-left));
             padding-right: max(0.75rem, env(safe-area-inset-right));
+            transition: background-color 220ms ease, color 220ms ease;
+        }
+
+        /* تنسيق الوضع الداكن المتناسق مع هوية مِرسال */
+        html.dark body {
+            background-color: #0E1613;
+            background-image:
+                radial-gradient(at 12% 10%, rgba(43, 182, 115, 0.14) 0px, transparent 48%),
+                radial-gradient(at 88% 14%, rgba(134, 194, 66, 0.09) 0px, transparent 46%),
+                radial-gradient(at 80% 90%, rgba(43, 182, 115, 0.1) 0px, transparent 50%);
+            color: #E6F0EC;
         }
 
         /* منع التكبير التلقائي في متصفحات الجوال عند التركيز على الحقول */
@@ -145,14 +167,31 @@
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#26333D] bg-[#F5FAF1] border border-[#2BB673]/25 px-2.5 py-0.5 rounded-full mb-1">
+                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#26333D] dark:text-[#D8EADF] bg-[#F5FAF1] dark:bg-[#172620] border border-[#2BB673]/25 dark:border-[#2BB673]/35 px-2.5 py-0.5 rounded-full mb-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#86C242]"></span>
                             <span>MIRSAL</span>
                         </div>
-                        <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#26333D] leading-snug truncate">مِرسال</h1>
-                        <p class="text-xs sm:text-sm font-medium text-[#26333D]/75 truncate">رسائلك الجامعية. في مكان واحد.</p>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#26333D] dark:text-white leading-snug truncate">مِرسال</h1>
+                        <p class="text-xs sm:text-sm font-medium text-[#26333D]/75 dark:text-[#B9CFC5] truncate">رسائلك الجامعية. في مكان واحد.</p>
                     </div>
                 </div>
+
+                <!-- زر تبديل الوضع الداكن (Dark Mode) -->
+                <button
+                    type="button"
+                    id="darkModeToggleBtn"
+                    aria-pressed="false"
+                    aria-label="تبديل الوضع الداكن"
+                    class="btn-interactive shrink-0 min-h-[42px] px-3.5 py-2 rounded-full bg-[#F5FAF1] dark:bg-[#172620] hover:bg-[#2BB673] dark:hover:bg-[#2BB673] text-[#26333D] dark:text-[#E6F0EC] hover:text-white border border-slate-200 dark:border-[#2BB673]/30 hover:border-[#2BB673] flex items-center gap-2 text-xs font-bold cursor-pointer touch-manipulation"
+                >
+                    <svg id="sunIcon" class="hidden w-4 h-4 text-[#86C242]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-4 h-4 text-[#229A60] group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                    <span id="darkModeLabel">داكن</span>
+                </button>
             </div>
         </header>
 
@@ -465,156 +504,194 @@
             const savedContactsWrapper = document.getElementById('savedContactsWrapper');
             const savedContactsList = document.getElementById('savedContactsList');
             const manualToInput = document.getElementById('to');
+            const darkModeToggleBtn = document.getElementById('darkModeToggleBtn');
+            const darkModeLabel = document.getElementById('darkModeLabel');
+            const sunIcon = document.getElementById('sunIcon');
+            const moonIcon = document.getElementById('moonIcon');
 
             let savedContacts = [];
             let selectedEmails = new Set();
             let toastTimer = null;
 
-            // عرض إشعار حالة مختصر ومؤقت
-            function showToast(message, type = 'success') {
-                if (toastTimer) clearTimeout(toastTimer);
-                statusToastText.textContent = message;
-                statusToast.className = `mt-4 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200 ${
-                    type === 'success'
-                        ? 'bg-[#2BB673]/10 border-[#2BB673]/30 text-[#229A60]'
-                        : 'bg-[#F5FAF1] border-[#86C242]/80 text-[#26333D]'
-                }`;
-                statusToast.classList.remove('hidden');
-                toastTimer = setTimeout(() => {
-                    statusToast.classList.add('hidden');
-                }, 3000);
+            // التحقق من صحة صيغة البريد الإلكتروني
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
             }
 
-            // عرض وإخفاء بانر الخطأ
+            // إظهار وإخفاء شريط إشعارات الحالة
+            function showToast(message, type = 'success') {
+                if (!statusToast || !statusToastText) return;
+                clearTimeout(toastTimer);
+                statusToastText.textContent = message;
+                statusToast.classList.remove(
+                    'hidden',
+                    'bg-emerald-50',
+                    'border-emerald-200',
+                    'text-emerald-900',
+                    'bg-amber-50',
+                    'border-amber-200',
+                    'text-amber-900'
+                );
+                if (type === 'warning') {
+                    statusToast.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                } else {
+                    statusToast.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                }
+                toastTimer = setTimeout(() => {
+                    statusToast.classList.add('hidden');
+                }, 3500);
+            }
+
+            if (dismissToastBtn) {
+                dismissToastBtn.addEventListener('click', () => {
+                    clearTimeout(toastTimer);
+                    statusToast.classList.add('hidden');
+                });
+            }
+
+            // إظهار وإخفاء بانر الأخطاء
             function showError(title, description) {
+                if (!errorBanner || !errorTitle || !errorDescription) return;
                 errorTitle.textContent = title;
                 errorDescription.textContent = description;
                 errorBanner.classList.remove('hidden');
             }
 
             function clearError() {
+                if (!errorBanner) return;
                 errorBanner.classList.add('hidden');
             }
 
-            dismissToastBtn.addEventListener('click', () => statusToast.classList.add('hidden'));
-            dismissErrorBtn.addEventListener('click', clearError);
-
-            // التحقق من صيغة البريد الإلكتروني وتنقية قائمة جهات الاتصال
-            function isValidEmail(email) {
-                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            if (dismissErrorBtn) {
+                dismissErrorBtn.addEventListener('click', clearError);
             }
 
-            // استخراج الإيميلات المكتوبة يدوياً ودمجها مع المختارة من البطاقات
-            function getManualEmails() {
-                const raw = manualToInput.value.trim();
-                if (!raw) return [];
-                return raw
-                    .split(/[,،;\s]+/)
+            // تحديث عداد المستلمين المختارين وأزرار التحديد والمسح
+            function updateSelectionUI() {
+                const manualEmails = parseManualEmails();
+                const combinedSet = new Set([...selectedEmails, ...manualEmails]);
+                if (selectedCounter) {
+                    selectedCounter.textContent = `المختارون: ${combinedSet.size}`;
+                }
+
+                const hasContacts = savedContacts.length > 0;
+                if (toggleSelectAllBtn) {
+                    toggleSelectAllBtn.classList.toggle('hidden', !hasContacts);
+                    if (hasContacts) {
+                        const allSelected = savedContacts.every((c) => selectedEmails.has(c.email));
+                        toggleSelectAllBtn.setAttribute('aria-pressed', String(allSelected));
+                        toggleSelectAllBtn.textContent = allSelected ? 'إلغاء تحديد الكل' : 'تحديد الكل';
+                    }
+                }
+                if (clearAllContactsBtn) {
+                    clearAllContactsBtn.classList.toggle('hidden', !hasContacts);
+                }
+            }
+
+            // استخراج الإيميلات الصحيحة المكتوبة يدوياً
+            function parseManualEmails() {
+                if (!manualToInput) return [];
+                return manualToInput.value
+                    .split(/[,،؛\s\n]+/)
                     .map((item) => item.trim().toLowerCase())
                     .filter((item) => isValidEmail(item));
             }
 
+            // تجميع كافة المستلمين النهائيين دون تكرار
             function getAllTargetRecipients() {
-                return Array.from(new Set([...selectedEmails, ...getManualEmails()]));
+                const combined = new Set(selectedEmails);
+                parseManualEmails().forEach((email) => combined.add(email));
+                return Array.from(combined);
             }
 
-            // تحديث عداد المستلمين وأزرار تحديد/إلغاء الكل ومسح الكل
-            function updateSelectionUI() {
-                const total = getAllTargetRecipients().length;
-                selectedCounter.textContent = `المختارون: ${total}`;
-
-                if (savedContacts.length > 0) {
-                    toggleSelectAllBtn.classList.remove('hidden');
-                    clearAllContactsBtn.classList.remove('hidden');
-                    const allSelected = savedContacts.every((c) => selectedEmails.has(c.email));
-                    toggleSelectAllBtn.setAttribute('aria-pressed', String(allSelected));
-                    toggleSelectAllBtn.textContent = allSelected ? 'إلغاء الكل' : 'تحديد الكل';
-                } else {
-                    toggleSelectAllBtn.classList.add('hidden');
-                    clearAllContactsBtn.classList.add('hidden');
-                    toggleSelectAllBtn.setAttribute('aria-pressed', 'false');
-                }
+            if (manualToInput) {
+                manualToInput.addEventListener('input', updateSelectionUI);
             }
 
-            // رسم بطاقات جهات الاتصال المحفوظة للاختيار المتعدد والحذف الفردي
+            // رسم بطاقات جهات الاتصال المحفوظة وبقائها معروضة وثابتة
             function renderContacts() {
-                savedContactsList.innerHTML = '';
+                if (!savedContactsWrapper || !savedContactsList) return;
 
-                if (savedContacts.length === 0) {
+                if (!Array.isArray(savedContacts) || savedContacts.length === 0) {
                     savedContactsWrapper.classList.add('hidden');
+                    savedContactsList.innerHTML = '';
                     updateSelectionUI();
                     return;
                 }
 
                 savedContactsWrapper.classList.remove('hidden');
+                savedContactsList.innerHTML = '';
 
                 savedContacts.forEach((contact) => {
                     const isSelected = selectedEmails.has(contact.email);
 
                     const card = document.createElement('div');
-                    card.role = 'checkbox';
-                    card.tabIndex = 0;
-                    card.setAttribute('aria-checked', String(isSelected));
-                    card.className = `btn-interactive flex items-center justify-between gap-2 min-h-[46px] px-3 py-2 rounded-full border text-right cursor-pointer select-none touch-manipulation ${
+                    card.className = [
+                        'btn-interactive flex items-center justify-between gap-2 p-2.5 rounded-xl border text-right transition-all cursor-pointer select-none',
                         isSelected
-                            ? 'bg-[#2BB673] text-white border-[#229A60] shadow-xs ring-1 ring-[#86C242]'
-                            : 'bg-white text-[#26333D] border-slate-200 hover:border-[#2BB673]/55 hover:bg-[#F5FAF1]'
-                    }`;
+                            ? 'bg-[#2BB673]/12 border-[#2BB673] text-[#26333D]'
+                            : 'bg-white border-slate-200 hover:border-[#2BB673]/60 text-[#26333D]'
+                    ].join(' ');
 
                     const leftGroup = document.createElement('div');
                     leftGroup.className = 'flex items-center gap-2.5 min-w-0 flex-1';
 
-                    const checkboxVisual = document.createElement('span');
-                    checkboxVisual.className = `w-5 h-5 rounded-full flex items-center justify-center border text-[11px] font-extrabold shrink-0 transition-colors ${
+                    const checkBox = document.createElement('span');
+                    checkBox.className = [
+                        'w-4 h-4 rounded-md border flex items-center justify-center shrink-0 text-[10px] font-bold',
                         isSelected
-                            ? 'bg-[#86C242] border-[#86C242] text-[#26333D]'
-                            : 'border-slate-300 bg-[#F5FAF1] text-transparent'
-                    }`;
-                    checkboxVisual.textContent = '✓';
+                            ? 'bg-[#2BB673] border-[#2BB673] text-white'
+                            : 'border-slate-300 bg-white text-transparent'
+                    ].join(' ');
+                    checkBox.textContent = '✓';
 
-                    const textGroup = document.createElement('div');
-                    textGroup.className = 'flex flex-col leading-tight min-w-0';
+                    const textBox = document.createElement('div');
+                    textBox.className = 'min-w-0 flex-1';
 
                     if (contact.name) {
-                        const nameEl = document.createElement('span');
-                        nameEl.className = 'font-bold text-xs truncate';
+                        const nameEl = document.createElement('p');
+                        nameEl.className = 'text-xs font-bold truncate';
                         nameEl.textContent = contact.name;
-
-                        const emailEl = document.createElement('span');
-                        emailEl.dir = 'ltr';
-                        emailEl.className = `text-[11px] truncate ${isSelected ? 'text-white/90' : 'text-[#26333D]/65'}`;
-                        emailEl.textContent = contact.email;
-
-                        textGroup.appendChild(nameEl);
-                        textGroup.appendChild(emailEl);
-                    } else {
-                        const emailEl = document.createElement('span');
-                        emailEl.dir = 'ltr';
-                        emailEl.className = 'font-semibold text-xs truncate';
-                        emailEl.textContent = contact.email;
-                        textGroup.appendChild(emailEl);
+                        textBox.appendChild(nameEl);
                     }
+
+                    const emailEl = document.createElement('p');
+                    emailEl.dir = 'ltr';
+                    emailEl.className = 'text-[11px] text-slate-600 text-left truncate';
+                    emailEl.textContent = contact.email;
+                    textBox.appendChild(emailEl);
+
+                    leftGroup.appendChild(checkBox);
+                    leftGroup.appendChild(textBox);
+
+                    leftGroup.addEventListener('click', () => {
+                        if (selectedEmails.has(contact.email)) {
+                            selectedEmails.delete(contact.email);
+                        } else {
+                            selectedEmails.add(contact.email);
+                        }
+                        renderContacts();
+                    });
+
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.type = 'button';
+                    deleteBtn.className = 'btn-interactive w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center text-xs font-bold shrink-0 cursor-pointer';
+                    deleteBtn.setAttribute('aria-label', `حذف ${contact.email}`);
+                    deleteBtn.textContent = '✕';
+
                     deleteBtn.addEventListener('click', async (e) => {
                         e.stopPropagation();
-                        const targetEmail = contact.email;
-                        const docId = contact.id;
-                        deleteBtn.disabled = true;
+                        selectedEmails.delete(contact.email);
+                        savedContacts = savedContacts.filter((item) => item.email !== contact.email);
+                        renderContacts();
+                        showToast(`تم حذف ${contact.email}`, 'warning');
 
                         try {
                             if (window.mirsalFirebaseContacts && typeof window.mirsalFirebaseContacts.deleteContact === 'function') {
-                                await window.mirsalFirebaseContacts.deleteContact(docId, targetEmail);
-                            } else {
-                                savedContacts = savedContacts.filter((item) => item.email !== targetEmail);
-                                selectedEmails.delete(targetEmail);
-                                renderContacts();
+                                await window.mirsalFirebaseContacts.deleteContact(contact.id, contact.email);
                             }
-                            showToast(`تم حذف ${targetEmail} من قاعدة البيانات`, 'warning');
                         } catch (err) {
-                            deleteBtn.disabled = false;
-                            showError(
-                                'تعذر حذف جهة الاتصال',
-                                err && err.message ? err.message : 'حدث خطأ أثناء الحذف من Firestore.'
-                            );
+                            console.error('Error deleting contact:', err);
                         }
                     });
 
@@ -625,6 +702,25 @@
 
                 updateSelectionUI();
             }
+
+            // مزامنة حالة زر وأيقونات الوضع الداكن وحفظها في localStorage
+            function syncDarkModeUI(isDark) {
+                document.documentElement.classList.toggle('dark', isDark);
+                darkModeToggleBtn.setAttribute('aria-pressed', String(isDark));
+                darkModeLabel.textContent = isDark ? 'فاتح' : 'داكن';
+                sunIcon.classList.toggle('hidden', !isDark);
+                moonIcon.classList.toggle('hidden', isDark);
+                try {
+                    localStorage.setItem('mirsal_theme_mode', isDark ? 'dark' : 'light');
+                } catch (_) {}
+            }
+
+            syncDarkModeUI(document.documentElement.classList.contains('dark'));
+
+            darkModeToggleBtn.addEventListener('click', () => {
+                const nextDark = !document.documentElement.classList.contains('dark');
+                syncDarkModeUI(nextDark);
+            });
 
             // فتح وإغلاق لوحة إضافة جهة اتصال
             function setAddContactPanelOpen(isOpen) {
@@ -643,11 +739,11 @@
                 setAddContactPanelOpen(currentlyHidden);
             });
 
-            closeAddContactBtn.addEventListener('click', () => {
-                setAddContactPanelOpen(false);
-            });
+            if (closeAddContactBtn) {
+                closeAddContactBtn.addEventListener('click', () => setAddContactPanelOpen(false));
+            }
 
-            // حفظ جهة الاتصال الجديدة في مجموعة contacts داخل Firestore وتحديدها تلقائياً
+            // حفظ جهة الاتصال الجديدة في مجموعة contacts داخل Firestore وتثبيتها وعرضها فوراً
             async function handleSaveContact() {
                 const nameVal = newContactName.value.trim();
                 const emailVal = newContactEmail.value.trim().toLowerCase();
@@ -665,29 +761,36 @@
                 try {
                     selectedEmails.add(emailVal);
 
+                    // إظهار الإيميل المحفوظ فوراً وبقاؤه معروضاً وثابتاً في القائمة
+                    const existingIndex = savedContacts.findIndex((c) => c.email === emailVal);
+                    if (existingIndex >= 0) {
+                        savedContacts[existingIndex] = {
+                            ...savedContacts[existingIndex],
+                            name: nameVal || savedContacts[existingIndex].name,
+                            email: emailVal,
+                            pinned: true
+                        };
+                    } else {
+                        savedContacts.push({
+                            id: emailVal,
+                            name: nameVal,
+                            email: emailVal,
+                            pinned: true
+                        });
+                    }
+                    renderContacts();
+
+                    newContactName.value = '';
+                    newContactEmail.value = '';
+                    setAddContactPanelOpen(false);
+                    showToast(`تم حفظ ${emailVal} وثباته في القائمة`, 'success');
+
                     if (window.mirsalFirebaseContacts && typeof window.mirsalFirebaseContacts.addContact === 'function') {
                         await window.mirsalFirebaseContacts.addContact({
                             name: nameVal,
                             email: emailVal
                         });
-                    } else {
-                        const existingIndex = savedContacts.findIndex((c) => c.email === emailVal);
-                        if (existingIndex >= 0) {
-                            savedContacts[existingIndex] = {
-                                ...savedContacts[existingIndex],
-                                name: nameVal || savedContacts[existingIndex].name,
-                                email: emailVal
-                            };
-                        } else {
-                            savedContacts.push({ id: emailVal, name: nameVal, email: emailVal });
-                        }
-                        renderContacts();
                     }
-
-                    newContactName.value = '';
-                    newContactEmail.value = '';
-                    setAddContactPanelOpen(false);
-                    showToast(`تم حفظ ${emailVal} بنجاح`, 'success');
                 } catch (err) {
                     contactFormError.textContent = err && err.message ? err.message : 'تعذر حفظ البريد في قاعدة البيانات.';
                     contactFormError.classList.remove('hidden');
@@ -721,32 +824,27 @@
             clearAllContactsBtn.addEventListener('click', async () => {
                 if (savedContacts.length === 0) return;
                 clearAllContactsBtn.disabled = true;
-
                 try {
+                    savedContacts = [];
+                    selectedEmails.clear();
+                    renderContacts();
+                    showToast('تم مسح جميع جهات الاتصال', 'warning');
+
                     if (window.mirsalFirebaseContacts && typeof window.mirsalFirebaseContacts.clearAllContacts === 'function') {
-                        await window.mirsalFirebaseContacts.clearAllContacts(savedContacts);
-                    } else {
-                        savedContacts = [];
-                        selectedEmails.clear();
-                        renderContacts();
+                        await window.mirsalFirebaseContacts.clearAllContacts();
                     }
-                    showToast('تم مسح جميع جهات الاتصال من قاعدة البيانات', 'warning');
                 } catch (err) {
-                    showError(
-                        'تعذر مسح القائمة',
-                        err && err.message ? err.message : 'حدث خطأ أثناء مسح جهات الاتصال من Firestore.'
-                    );
+                    showError('تعذر مسح جهات الاتصال', err && err.message ? err.message : 'حدث خطأ أثناء المسح.');
                 } finally {
                     clearAllContactsBtn.disabled = false;
                 }
             });
 
-            manualToInput.addEventListener('input', updateSelectionUI);
-
-            // مزامنة قائمة جهات الاتصال القادمة من Firestore لحظياً
+            // مزامنة قائمة جهات الاتصال القادمة من Firestore لحظياً مع الإبقاء على الإيميلات المحفوظة معروضة وثابتة
             window.kauRenderFirebaseContacts = (incomingContacts) => {
                 if (!Array.isArray(incomingContacts)) return;
                 const map = new Map();
+
                 incomingContacts.forEach((item) => {
                     if (!item || !item.email) return;
                     const email = String(item.email).trim().toLowerCase();
@@ -755,14 +853,35 @@
                     const id = item.id ? String(item.id) : email;
                     if (map.has(email)) {
                         const prev = map.get(email);
-                        map.set(email, { id: prev.id || id, name: name || prev.name, email });
+                        map.set(email, { id: prev.id || id, name: name || prev.name, email, pinned: true });
                     } else {
-                        map.set(email, { id, name, email });
+                        map.set(email, { id, name, email, pinned: true });
                     }
                 });
+
+                // الحفاظ على أي عنصر محفوظ محلياً حتى لو تأخر وصوله أو عودته من السحابة
+                savedContacts.forEach((localItem) => {
+                    if (!localItem || !localItem.email) return;
+                    const email = String(localItem.email).trim().toLowerCase();
+                    if (!isValidEmail(email)) return;
+                    if (!map.has(email)) {
+                        map.set(email, {
+                            id: localItem.id || email,
+                            name: localItem.name || '',
+                            email,
+                            pinned: true
+                        });
+                    } else {
+                        const cloudItem = map.get(email);
+                        map.set(email, {
+                            ...cloudItem,
+                            name: cloudItem.name || localItem.name || '',
+                            pinned: true
+                        });
+                    }
+                });
+
                 savedContacts = Array.from(map.values());
-                const validSet = new Set(savedContacts.map((c) => c.email));
-                selectedEmails = new Set(Array.from(selectedEmails).filter((email) => validSet.has(email)));
                 renderContacts();
             };
 
@@ -780,31 +899,30 @@
                 }
             }
 
-            // إظهار نافذة الإثبات المنبثقة بعد الإرسال
+            // عرض نافذة إثبات الإرسال بعد نجاح الإرسال عبر Google Apps Script
             function showProofModal(recipients, subject) {
-                const now = new Date();
-                proofCount.textContent = String(recipients.length);
-                proofRecipients.textContent = recipients.join(' ، ');
-                proofSubject.textContent = subject;
-                proofTimestamp.textContent = now.toLocaleString('ar-SA', {
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit'
-                });
+                if (!proofModal) return;
+                const list = Array.isArray(recipients) ? recipients : [recipients];
+                if (proofCount) proofCount.textContent = String(list.length);
+                if (proofRecipients) proofRecipients.textContent = list.join(', ');
+                if (proofSubject) proofSubject.textContent = subject || '';
+                if (proofTimestamp) {
+                    proofTimestamp.textContent = new Date().toLocaleString('ar-SA', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short'
+                    });
+                }
                 proofModal.classList.remove('hidden');
-                confirmProofBtn.focus();
             }
 
-            // إغلاق نافذة الإثبات وتفريغ النموذج
+            // إغلاق نافذة الإثبات وتفريغ حقول الرسالة مع بقاء الإيميلات المحفوظة ثابتة ومعروضة
             function handleConfirmProof() {
                 proofModal.classList.add('hidden');
-                form.reset();
-                selectedEmails.clear();
+                document.getElementById('subject').value = '';
+                document.getElementById('message').value = '';
+                manualToInput.value = '';
                 renderContacts();
-                showToast('تم تفريغ النموذج وجاهز لرسالة جديدة', 'success');
+                showToast('تم تفريغ حقول الرسالة وبقاء الإيميلات المحفوظة ثابتة', 'success');
             }
 
             confirmProofBtn.addEventListener('click', handleConfirmProof);
