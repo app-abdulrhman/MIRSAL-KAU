@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2BB673">
+    <title>مِرسال MIRSAL — رسائلك الجامعية. في مكان واحد.</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23F5FAF1'/%3E%3Cpath d='M88 34A42 42 0 1 0 82 95L98 99L93 83A41.8 41.8 0 0 0 94 56' fill='none' stroke='%232BB673' stroke-width='9.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='97' cy='35' r='7.5' fill='%2386C242'/%3E%3Cpath d='M98 49A42 42 0 0 1 99 84' fill='none' stroke='%2386C242' stroke-width='8.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- تحميل Tailwind CSS للتنسيق المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- تحميل خط Tajawal وخطوط مساندة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        // إعداد نظام الألوان والخطوط العصرية وفق هوية مِرسال MIRSAL
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Tajawal"', 'system-sans-serif'],
+                        display: ['"Tajawal"', 'system-sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#2BB673',
+                            teal: '#2BB673',
+                            hover: '#229A60',
+                            deep: '#26333D',
+                            soft: '#F5FAF1',
+                            gold: '#86C242',
+                            goldLight: '#86C242',
+                            goldSoft: '#F5FAF1'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* منع التمرير الأفقي وضبط حواف الأمان للأجهزة المحمولة */
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            font-feature-settings: "kern" 1;
+        }
+
+        body {
+            background-color: #F5FAF1;
+            background-image:
+                radial-gradient(at 10% 8%, rgba(43, 182, 115, 0.11) 0px, transparent 48%),
+                radial-gradient(at 90% 15%, rgba(134, 194, 66, 0.11) 0px, transparent 46%),
+                radial-gradient(at 80% 90%, rgba(43, 182, 115, 0.08) 0px, transparent 50%);
+            padding-top: max(0.85rem, env(safe-area-inset-top));
+            padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+            padding-left: max(0.75rem, env(safe-area-inset-left));
+            padding-right: max(0.75rem, env(safe-area-inset-right));
+        }
+
+        /* منع التكبير التلقائي في متصفحات الجوال عند التركيز على الحقول */
+        @media screen and (max-width: 768px) {
+            input, textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* تنسيق شريط التمرير العصري */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2BB673;
+        }
+
+        /* حركة الاستجابة التفاعلية للأزرار والعناصر */
+        .btn-interactive {
+            transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 180ms ease,
+                        border-color 180ms ease,
+                        box-shadow 180ms ease,
+                        color 180ms ease,
+                        opacity 180ms ease;
+        }
+
+        .btn-interactive:hover:not(:disabled) {
+            box-shadow: 0 10px 24px -10px rgba(43, 182, 115, 0.28);
+        }
+
+        .btn-interactive:active:not(:disabled) {
+            transform: scale(0.975);
+        }
+
+        .btn-interactive:focus-visible {
+            outline: 2px solid #2BB673;
+            outline-offset: 2px;
+        }
+
+        @keyframes modalPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.96) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-pop {
+            animation: modalPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] flex items-center justify-center sm:py-6 font-sans text-[#26333D] antialiased">
+
+    <main class="w-full max-w-[620px] bg-white/95 backdrop-blur-md rounded-3xl shadow-[0_24px_54px_-16px_rgba(38,51,61,0.12),0_4px_16px_-4px_rgba(43,182,115,0.08)] border border-slate-200/80 overflow-hidden my-auto">
+
+        <!-- ترويسة عصرية بهوية مِرسال MIRSAL -->
+        <header class="bg-white/95 border-b border-slate-200/80 px-5 py-5 sm:px-7 sm:py-6 text-[#26333D] relative overflow-hidden">
+            <div class="absolute -top-14 -right-12 w-44 h-44 bg-[#2BB673]/12 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-10 w-44 h-44 bg-[#86C242]/15 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-l from-[#2BB673]/75 via-[#86C242]/80 to-[#2BB673]/75"></div>
+
+            <div class="flex items-center justify-between gap-3 text-right relative z-10">
+                <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                    <!-- أيقونة مِرسال المدمجة -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F5FAF1] border border-[#2BB673]/25 flex items-center justify-center shrink-0 shadow-xs p-1.5">
+                        <svg viewBox="0 0 128 128" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="أيقونة مِرسال">
+                            <rect width="128" height="128" rx="28" fill="#F5FAF1"/>
+                            <path d="M88 34A42 42 0 1 0 82 95L98 99L93 83A41.8 41.8 0 0 0 94 56" stroke="#2BB673" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="97" cy="35" r="7.5" fill="#86C242"/>
+                            <path d="M98 49A42 42 0 0 1 99 84" stroke="#86C242" stroke-width="8.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#26333D] bg-[#F5FAF1] border border-[#2BB673]/25 px-2.5 py-0.5 rounded-full mb-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#86C242]"></span>
+                            <span>MIRSAL</span>
+                        </div>
+                        <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#26333D] leading-snug truncate">مِرسال</h1>
+                        <p class="text-xs sm:text-sm font-medium text-[#26333D]/75 truncate">رسائلك الجامعية. في مكان واحد.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- جسم النموذج الرئيسي -->
+        <div class="p-4 sm:p-7">
+            <form id="gmailForm" class="space-y-4 sm:space-y-5" novalidate>
+
+                <!-- قسم المستلمين وجهات الاتصال المحفوظة -->
+                <section aria-label="المستلمون وجهات الاتصال" class="bg-[#F5FAF1]/75 p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="to" class="text-sm font-bold text-[#26333D] flex flex-wrap items-center gap-2">
+                            <span>البريد الإلكتروني المستلم (إلى)</span>
+                            <span id="selectedCounter" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#2BB673]/12 text-[#229A60] border border-[#2BB673]/25">
+                                المختارون: 0
+                            </span>
+                        </label>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                        <button
+                            type="button"
+                            id="toggleSelectAllBtn"
+                            aria-pressed="false"
+                            class="btn-interactive hidden min-h-[40px] text-xs font-semibold text-[#229A60] hover:text-white bg-white hover:bg-[#2BB673] border border-slate-200 hover:border-[#2BB673] px-3 py-1.5 rounded-full cursor-pointer touch-manipulation"
+                        >
+                            تحديد الكل
+                        </button>
+
+                        <button
+                            type="button"
+                            id="clearAllContactsBtn"
+                            class="btn-interactive hidden min-h-[40px] text-xs font-semibold text-rose-600 hover:text-white bg-white hover:bg-rose-600 border border-rose-200/80 hover:border-rose-600 px-3 py-1.5 rounded-full cursor-pointer touch-manipulation"
+                        >
+                            مسح الكل
+                        </button>
+
+                        <button
+                            type="button"
+                            id="toggleAddContactBtn"
+                            aria-expanded="false"
+                            aria-controls="addContactPanel"
+                            class="btn-interactive min-h-[40px] text-xs font-bold text-[#26333D] hover:text-white bg-white hover:bg-[#2BB673] border border-[#86C242]/65 hover:border-[#2BB673] px-3.5 py-1.5 rounded-full shadow-2xs flex items-center gap-1.5 cursor-pointer touch-manipulation"
+                        >
+                            <svg id="addContactPlusIcon" class="w-3.5 h-3.5 text-[#86C242] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span id="toggleAddContactLabel">إضافة إيميل</span>
+                        </button>
+                    </div>
+                    </div>
+
+                    <!-- لوحة إضافة جهة اتصال جديدة -->
+                    <div id="addContactPanel" class="hidden bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-[0_10px_28px_-10px_rgba(38,51,61,0.1)] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-bold text-[#26333D] flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-[#86C242]"></span>
+                                <span>إضافة جهة اتصال جديدة</span>
+                            </span>
+                            <button
+                                type="button"
+                                id="closeAddContactBtn"
+                                class="btn-interactive w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs font-bold cursor-pointer touch-manipulation"
+                                aria-label="إغلاق لوحة إضافة البريد"
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input
+                                type="text"
+                                id="newContactName"
+                                placeholder="الاسم أو الصفة (اختياري)"
+                                class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F5FAF1]/60 border border-slate-200 rounded-xl text-base sm:text-sm text-[#26333D] focus:bg-white focus:border-[#2BB673] focus:ring-2 focus:ring-[#2BB673]/20 outline-none transition-all placeholder:text-slate-400"
+                            >
+                            <input
+                                type="email"
+                                id="newContactEmail"
+                                dir="ltr"
+                                inputmode="email"
+                                autocomplete="email"
+                                placeholder="name@kau.edu.sa"
+                                class="w-full min-h-[44px] px-3.5 py-2.5 bg-[#F5FAF1]/60 border border-slate-200 rounded-xl text-base sm:text-sm text-left text-[#26333D] focus:bg-white focus:border-[#2BB673] focus:ring-2 focus:ring-[#2BB673]/20 outline-none transition-all placeholder:text-slate-400"
+                            >
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-0.5">
+                            <span id="contactFormError" role="alert" class="text-xs text-rose-600 font-semibold hidden"></span>
+                            <button
+                                type="button"
+                                id="saveContactBtn"
+                                class="btn-interactive w-full sm:w-auto sm:mr-auto min-h-[42px] px-5 py-2 bg-[#2BB673] hover:bg-[#229A60] text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                            >
+                                <span>حفظ الإيميل</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات جهات الاتصال المحفوظة للاختيار المتعدد -->
+                    <div id="savedContactsWrapper" class="hidden space-y-2">
+                        <p class="text-[11px] sm:text-xs text-[#26333D]/70 font-medium">الإيميلات المحفوظة (اضغط للتحديد أو إلغاء التحديد):</p>
+                        <div id="savedContactsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-0.5"></div>
+                    </div>
+
+                    <!-- حقل إدخال البريد الإلكتروني المستلم يدوياً -->
+                    <div class="relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#2BB673]">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="to"
+                            name="to"
+                            dir="ltr"
+                            inputmode="email"
+                            autocapitalize="none"
+                            autocorrect="off"
+                            placeholder="أو اكتب بريداً إلكترونياً يدوياً (افصل بفاصلة لعدة إيميلات)..."
+                            class="w-full min-h-[48px] pr-11 pl-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-left text-[#26333D] focus:ring-2 focus:ring-[#2BB673]/20 focus:border-[#2BB673] outline-none transition-all placeholder:text-slate-400 placeholder:text-right"
+                        >
+                    </div>
+                </section>
+
+                <!-- قسم تحرير الرسالة -->
+                <div class="space-y-4 sm:space-y-5">
+                    <!-- حقل عنوان الرسالة -->
+                    <div>
+                        <label for="subject" class="block text-sm font-bold text-[#26333D] mb-1.5">الموضوع</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#2BB673]">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+                                </svg>
+                            </div>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                required
+                                placeholder="اكتب عنوان الرسالة..."
+                                class="w-full min-h-[48px] pr-11 pl-4 py-3 bg-[#F5FAF1]/65 border border-slate-200 rounded-xl text-base text-[#26333D] focus:bg-white focus:ring-2 focus:ring-[#2BB673]/20 focus:border-[#2BB673] outline-none transition-all placeholder:text-slate-400"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- حقل نص الرسالة -->
+                    <div>
+                        <label for="message" class="block text-sm font-bold text-[#26333D] mb-1.5">نص الرسالة</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            required
+                            placeholder="اكتب محتوى الرسالة هنا..."
+                            class="w-full p-3.5 sm:p-4 bg-[#F5FAF1]/65 border border-slate-200 rounded-xl text-base text-[#26333D] leading-relaxed focus:bg-white focus:ring-2 focus:ring-[#2BB673]/20 focus:border-[#2BB673] outline-none transition-all resize-y min-h-[135px] placeholder:text-slate-400"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- زر الإرسال العصري مع سهم للأعلى -->
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="btn-interactive group w-full min-h-[54px] py-3.5 px-6 bg-[#2BB673] hover:bg-[#229A60] text-white font-display font-extrabold text-base sm:text-lg rounded-2xl shadow-[0_14px_28px_-10px_rgba(43,182,115,0.45)] border border-[#86C242]/75 flex items-center justify-center gap-3 cursor-pointer touch-manipulation disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                    <span id="btnText">إرسال الرسالة</span>
+                    <span class="w-7 h-7 rounded-full bg-white/15 border border-[#86C242]/70 flex items-center justify-center">
+                        <svg id="btnIcon" class="w-4 h-4 text-[#86C242] transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                        </svg>
+                        <svg id="btnSpinner" class="hidden animate-spin h-4 w-4 text-[#86C242]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 12 0 12 4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </span>
+                </button>
+            </form>
+
+            <!-- شريط إشعارات الحالة -->
+            <div id="statusToast" class="hidden mt-4 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200" role="status" aria-live="polite">
+                <span id="statusToastText"></span>
+                <button
+                    type="button"
+                    id="dismissToastBtn"
+                    class="btn-interactive w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/5 cursor-pointer touch-manipulation"
+                    aria-label="إخفاء الإشعار"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- بانر رسائل التحقق والخطأ -->
+            <div id="errorBanner" class="hidden mt-4 p-4 rounded-2xl border bg-rose-50/95 border-rose-200 text-rose-900 text-sm transition-all duration-300" role="alert">
+                <div class="flex items-start gap-3">
+                    <div class="shrink-0 mt-0.5">
+                        <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 id="errorTitle" class="font-bold text-sm sm:text-base"></h2>
+                        <p id="errorDescription" class="mt-0.5 leading-relaxed break-words text-xs sm:text-sm text-rose-700"></p>
+                    </div>
+                    <button
+                        type="button"
+                        id="dismissErrorBtn"
+                        class="btn-interactive w-8 h-8 flex items-center justify-center rounded-full text-rose-600 hover:bg-rose-100 cursor-pointer touch-manipulation"
+                        aria-label="إغلاق رسالة الخطأ"
+                    >
+                        ✕
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة إثبات الإرسال المنبثقة -->
+    <div id="proofModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#26333D]/50 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-pop w-full max-w-md bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(38,51,61,0.3)] border border-slate-200/80 overflow-hidden my-auto">
+            <div class="bg-[#F5FAF1] border-b border-slate-200/80 p-5 sm:p-6 text-center text-[#26333D] relative">
+                <div class="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-l from-[#2BB673]/75 via-[#86C242]/80 to-[#2BB673]/75"></div>
+                <button
+                    type="button"
+                    id="closeProofModalBtn"
+                    class="btn-interactive absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-white hover:bg-[#2BB673] text-[#26333D] hover:text-white border border-slate-200 flex items-center justify-center text-xs font-bold cursor-pointer touch-manipulation"
+                    aria-label="إغلاق نافذة التأكيد"
+                >
+                    ✕
+                </button>
+
+                <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border-2 border-[#86C242] flex items-center justify-center shadow-lg mb-3">
+                    <svg class="w-8 h-8 sm:w-9 sm:h-9 text-[#2BB673]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h2 id="modalTitle" class="font-display text-lg sm:text-2xl font-extrabold text-[#26333D]">تم إرسال الرسالة بنجاح</h2>
+                <p class="text-[#26333D]/75 text-xs sm:text-sm mt-1">نافذة إثبات الإرسال عبر Gmail — مِرسال</p>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-4">
+                <div class="bg-[#F5FAF1]/75 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 space-y-3 text-xs sm:text-sm">
+                    <div class="space-y-1.5 border-b border-slate-200/80 pb-2.5">
+                        <span class="text-[#26333D]/70 font-semibold block">المستلمون (<span id="proofCount">0</span>):</span>
+                        <p id="proofRecipients" dir="ltr" class="font-semibold text-[#26333D] text-xs sm:text-sm text-left break-all max-h-24 overflow-y-auto bg-white p-2.5 rounded-xl border border-slate-200/80"></p>
+                    </div>
+
+                    <div class="space-y-1 border-b border-slate-200/80 pb-2.5">
+                        <span class="text-[#26333D]/70 font-semibold block">الموضوع:</span>
+                        <p id="proofSubject" class="font-bold text-[#26333D] break-words"></p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-0.5">
+                        <span class="text-[#26333D]/70 font-semibold">وقت الإرسال:</span>
+                        <span id="proofTimestamp" dir="ltr" class="font-bold text-[#229A60] text-xs sm:text-sm"></span>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    id="confirmProofBtn"
+                    class="btn-interactive w-full min-h-[50px] py-3.5 px-6 bg-[#2BB673] hover:bg-[#229A60] text-white font-display font-extrabold text-base sm:text-lg rounded-2xl shadow-lg shadow-[#2BB673]/25 border border-[#86C242]/75 cursor-pointer touch-manipulation"
+                >
+                    موافق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // رابط Google Apps Script Web App لإرسال البريد مباشرة عبر Gmail
+            const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwPc-kJreulOUX9EdUm6B2Kk8YzVNffmUNuvB9O4USwg_9Yd0-rDKKdK-lil312Y6nnmQ/exec';
+
+            // مراجع عناصر النموذج والحالة والنافذة المنبثقة
+            const form = document.getElementById('gmailForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const btnSpinner = document.getElementById('btnSpinner');
+
+            const errorBanner = document.getElementById('errorBanner');
+            const errorTitle = document.getElementById('errorTitle');
+            const errorDescription = document.getElementById('errorDescription');
+            const dismissErrorBtn = document.getElementById('dismissErrorBtn');
+            const statusToast = document.getElementById('statusToast');
+            const statusToastText = document.getElementById('statusToastText');
+            const dismissToastBtn = document.getElementById('dismissToastBtn');
+
+            const proofModal = document.getElementById('proofModal');
+            const proofCount = document.getElementById('proofCount');
+            const proofRecipients = document.getElementById('proofRecipients');
+            const proofSubject = document.getElementById('proofSubject');
+            const proofTimestamp = document.getElementById('proofTimestamp');
+            const confirmProofBtn = document.getElementById('confirmProofBtn');
+            const closeProofModalBtn = document.getElementById('closeProofModalBtn');
+
+            const selectedCounter = document.getElementById('selectedCounter');
+            const toggleSelectAllBtn = document.getElementById('toggleSelectAllBtn');
+            const clearAllContactsBtn = document.getElementById('clearAllContactsBtn');
+            const toggleAddContactBtn = document.getElementById('toggleAddContactBtn');
+            const toggleAddContactLabel = document.getElementById('toggleAddContactLabel');
+            const addContactPlusIcon = document.getElementById('addContactPlusIcon');
+            const addContactPanel = document.getElementById('addContactPanel');
+            const closeAddContactBtn = document.getElementById('closeAddContactBtn');
+            const newContactName = document.getElementById('newContactName');
+            const newContactEmail = document.getElementById('newContactEmail');
+            const saveContactBtn = document.getElementById('saveContactBtn');
+            const contactFormError = document.getElementById('contactFormError');
+            const savedContactsWrapper = document.getElementById('savedContactsWrapper');
+            const savedContactsList = document.getElementById('savedContactsList');
+            const manualToInput = document.getElementById('to');
+
+            let savedContacts = [];
+            let selectedEmails = new Set();
+            let toastTimer = null;
+
+            // عرض إشعار حالة مختصر ومؤقت
+            function showToast(message, type = 'success') {
+                if (toastTimer) clearTimeout(toastTimer);
+                statusToastText.textContent = message;
+                statusToast.className = `mt-4 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200 ${
+                    type === 'success'
+                        ? 'bg-[#2BB673]/10 border-[#2BB673]/30 text-[#229A60]'
+                        : 'bg-[#F5FAF1] border-[#86C242]/80 text-[#26333D]'
+                }`;
+                statusToast.classList.remove('hidden');
+                toastTimer = setTimeout(() => {
+                    statusToast.classList.add('hidden');
+                }, 3000);
+            }
+
+            // عرض وإخفاء بانر الخطأ
+            function showError(title, description) {
+                errorTitle.textContent = title;
+                errorDescription.textContent = description;
+                errorBanner.classList.remove('hidden');
+            }
+
+            function clearError() {
+                errorBanner.classList.add('hidden');
+            }
+
+            dismissToastBtn.addEventListener('click', () => statusToast.classList.add('hidden'));
+            dismissErrorBtn.addEventListener('click', clearError);
+
+            // التحقق من صيغة البريد الإلكتروني وتنقية قائمة جهات الاتصال
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // استخراج الإيميلات المكتوبة يدوياً ودمجها مع المختارة من البطاقات
+            function getManualEmails() {
+                const raw = manualToInput.value.trim();
+                if (!raw) return [];
+                return raw
+                    .split(/[,،;\s]+/)
+                    .map((item) => item.trim().toLowerCase())
+                    .filter((item) => isValidEmail(item));
+            }
+
+            function getAllTargetRecipients() {
+                return Array.from(new Set([...selectedEmails, ...getManualEmails()]));
+            }
+
+            // تحديث عداد المستلمين وأزرار تحديد/إلغاء الكل ومسح الكل
+            function updateSelectionUI() {
+                const total = getAllTargetRecipients().length;
+                selectedCounter.textContent = `المختارون: ${total}`;
+
+                if (savedContacts.length > 0) {
+                    toggleSelectAllBtn.classList.remove('hidden');
+                    clearAllContactsBtn.classList.remove('hidden');
+                    const allSelected = savedContacts.every((c) => selectedEmails.has(c.email));
+                    toggleSelectAllBtn.setAttribute('aria-pressed', String(allSelected));
+                    toggleSelectAllBtn.textContent = allSelected ? 'إلغاء الكل' : 'تحديد الكل';
+                } else {
+                    toggleSelectAllBtn.classList.add('hidden');
+                    clearAllContactsBtn.classList.add('hidden');
+                    toggleSelectAllBtn.setAttribute('aria-pressed', 'false');
+                }
+            }
+
+            // رسم بطاقات جهات الاتصال المحفوظة للاختيار المتعدد والحذف الفردي
+            function renderContacts() {
+                savedContactsList.innerHTML = '';
+
+                if (savedContacts.length === 0) {
+                    savedContactsWrapper.classList.add('hidden');
+                    updateSelectionUI();
+                    return;
+                }
+
+                savedContactsWrapper.classList.remove('hidden');
+
+                savedContacts.forEach((contact) => {
+                    const isSelected = selectedEmails.has(contact.email);
+
+                    const card = document.createElement('div');
+                    card.role = 'checkbox';
+                    card.tabIndex = 0;
+                    card.setAttribute('aria-checked', String(isSelected));
+                    card.className = `btn-interactive flex items-center justify-between gap-2 min-h-[46px] px-3 py-2 rounded-full border text-right cursor-pointer select-none touch-manipulation ${
+                        isSelected
+                            ? 'bg-[#2BB673] text-white border-[#229A60] shadow-xs ring-1 ring-[#86C242]'
+                            : 'bg-white text-[#26333D] border-slate-200 hover:border-[#2BB673]/55 hover:bg-[#F5FAF1]'
+                    }`;
+
+                    const leftGroup = document.createElement('div');
+                    leftGroup.className = 'flex items-center gap-2.5 min-w-0 flex-1';
+
+                    const checkboxVisual = document.createElement('span');
+                    checkboxVisual.className = `w-5 h-5 rounded-full flex items-center justify-center border text-[11px] font-extrabold shrink-0 transition-colors ${
+                        isSelected
+                            ? 'bg-[#86C242] border-[#86C242] text-[#26333D]'
+                            : 'border-slate-300 bg-[#F5FAF1] text-transparent'
+                    }`;
+                    checkboxVisual.textContent = '✓';
+
+                    const textGroup = document.createElement('div');
+                    textGroup.className = 'flex flex-col leading-tight min-w-0';
+
+                    if (contact.name) {
+                        const nameEl = document.createElement('span');
+                        nameEl.className = 'font-bold text-xs truncate';
+                        nameEl.textContent = contact.name;
+
+                        const emailEl = document.createElement('span');
+                        emailEl.dir = 'ltr';
+                        emailEl.className = `text-[11px] truncate ${isSelected ? 'text-white/90' : 'text-[#26333D]/65'}`;
+                        emailEl.textContent = contact.email;
+
+                        textGroup.appendChild(nameEl);
+                        textGroup.appendChild(emailEl);
+                    } else {
+                        const emailEl = document.createElement('span');
+                        emailEl.dir = 'ltr';
+                        emailEl.className = 'font-semibold text-xs truncate';
+                        emailEl.textContent = contact.email;
+                        textGroup.appendChild(emailEl);
+                    }
+                    deleteBtn.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        const targetEmail = contact.email;
+                        const docId = contact.id;
+                        deleteBtn.disabled = true;
+
+                        try {
+                            if (window.mirsalFirebaseContacts && typeof window.mirsalFirebaseContacts.deleteContact === 'function') {
+                                await window.mirsalFirebaseContacts.deleteContact(docId, targetEmail);
+                            } else {
+                                savedContacts = savedContacts.filter((item) => item.email !== targetEmail);
+                                selectedEmails.delete(targetEmail);
+                                renderContacts();
+                            }
+                            showToast(`تم حذف ${targetEmail} من قاعدة البيانات`, 'warning');
+                        } catch (err) {
+                            deleteBtn.disabled = false;
+                            showError(
+                                'تعذر حذف جهة الاتصال',
+                                err && err.message ? err.message : 'حدث خطأ أثناء الحذف من Firestore.'
+                            );
+                        }
+                    });
+
+                    card.appendChild(leftGroup);
+                    card.appendChild(deleteBtn);
+                    savedContactsList.appendChild(card);
+                });
+
+                updateSelectionUI();
+            }
+
+            // فتح وإغلاق لوحة إضافة جهة اتصال
+            function setAddContactPanelOpen(isOpen) {
+                addContactPanel.classList.toggle('hidden', !isOpen);
+                toggleAddContactBtn.setAttribute('aria-expanded', String(isOpen));
+                toggleAddContactLabel.textContent = isOpen ? 'إغلاق الإضافة' : 'إضافة إيميل';
+                addContactPlusIcon.style.transform = isOpen ? 'rotate(45deg)' : 'rotate(0deg)';
+                contactFormError.classList.add('hidden');
+                if (isOpen) {
+                    setTimeout(() => newContactName.focus(), 50);
+                }
+            }
+
+            toggleAddContactBtn.addEventListener('click', () => {
+                const currentlyHidden = addContactPanel.classList.contains('hidden');
+                setAddContactPanelOpen(currentlyHidden);
+            });
+
+            closeAddContactBtn.addEventListener('click', () => {
+                setAddContactPanelOpen(false);
+            });
+
+            // حفظ جهة الاتصال الجديدة في مجموعة contacts داخل Firestore وتحديدها تلقائياً
+            async function handleSaveContact() {
+                const nameVal = newContactName.value.trim();
+                const emailVal = newContactEmail.value.trim().toLowerCase();
+
+                if (!isValidEmail(emailVal)) {
+                    contactFormError.textContent = 'يرجى إدخال بريد إلكتروني صحيح.';
+                    contactFormError.classList.remove('hidden');
+                    newContactEmail.focus();
+                    return;
+                }
+
+                contactFormError.classList.add('hidden');
+                saveContactBtn.disabled = true;
+
+                try {
+                    selectedEmails.add(emailVal);
+
+                    if (window.mirsalFirebaseContacts && typeof window.mirsalFirebaseContacts.addContact === 'function') {
+                        await window.mirsalFirebaseContacts.addContact({
+                            name: nameVal,
+                            email: emailVal
+                        });
+                    } else {
+                        const existingIndex = savedContacts.findIndex((c) => c.email === emailVal);
+                        if (existingIndex >= 0) {
+                            savedContacts[existingIndex] = {
+                                ...savedContacts[existingIndex],
+                                name: nameVal || savedContacts[existingIndex].name,
+                                email: emailVal
+                            };
+                        } else {
+                            savedContacts.push({ id: emailVal, name: nameVal, email: emailVal });
+                        }
+                        renderContacts();
+                    }
+
+                    newContactName.value = '';
+                    newContactEmail.value = '';
+                    setAddContactPanelOpen(false);
+                    showToast(`تم حفظ ${emailVal} بنجاح`, 'success');
+                } catch (err) {
+                    contactFormError.textContent = err && err.message ? err.message : 'تعذر حفظ البريد في قاعدة البيانات.';
+                    contactFormError.classList.remove('hidden');
+                } finally {
+                    saveContactBtn.disabled = false;
+                }
+            }
+
+            saveContactBtn.addEventListener('click', handleSaveContact);
+            newContactEmail.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSaveContact();
+                }
+            });
+
+            // تحديد أو إلغاء تحديد جميع جهات الاتصال في القائمة الحالية
+            toggleSelectAllBtn.addEventListener('click', () => {
+                const allSelected = savedContacts.every((c) => selectedEmails.has(c.email));
+                if (allSelected) {
+                    selectedEmails.clear();
+                    showToast('تم إلغاء تحديد جميع المستلمين', 'warning');
+                } else {
+                    savedContacts.forEach((c) => selectedEmails.add(c.email));
+                    showToast(`تم تحديد ${savedContacts.length} مستلم`, 'success');
+                }
+                renderContacts();
+            });
+
+            // مسح جميع جهات الاتصال من مجموعة contacts في Firestore
+            clearAllContactsBtn.addEventListener('click', async () => {
+                if (savedContacts.length === 0) return;
+                clearAllContactsBtn.disabled = true;
+
+                try {
+                    if (window.mirsalFirebaseContacts && typeof window.mirsalFirebaseContacts.clearAllContacts === 'function') {
+                        await window.mirsalFirebaseContacts.clearAllContacts(savedContacts);
+                    } else {
+                        savedContacts = [];
+                        selectedEmails.clear();
+                        renderContacts();
+                    }
+                    showToast('تم مسح جميع جهات الاتصال من قاعدة البيانات', 'warning');
+                } catch (err) {
+                    showError(
+                        'تعذر مسح القائمة',
+                        err && err.message ? err.message : 'حدث خطأ أثناء مسح جهات الاتصال من Firestore.'
+                    );
+                } finally {
+                    clearAllContactsBtn.disabled = false;
+                }
+            });
+
+            manualToInput.addEventListener('input', updateSelectionUI);
+
+            // مزامنة قائمة جهات الاتصال القادمة من Firestore لحظياً
+            window.kauRenderFirebaseContacts = (incomingContacts) => {
+                if (!Array.isArray(incomingContacts)) return;
+                const map = new Map();
+                incomingContacts.forEach((item) => {
+                    if (!item || !item.email) return;
+                    const email = String(item.email).trim().toLowerCase();
+                    if (!isValidEmail(email)) return;
+                    const name = item.name ? String(item.name).trim() : '';
+                    const id = item.id ? String(item.id) : email;
+                    if (map.has(email)) {
+                        const prev = map.get(email);
+                        map.set(email, { id: prev.id || id, name: name || prev.name, email });
+                    } else {
+                        map.set(email, { id, name, email });
+                    }
+                });
+                savedContacts = Array.from(map.values());
+                const validSet = new Set(savedContacts.map((c) => c.email));
+                selectedEmails = new Set(Array.from(selectedEmails).filter((email) => validSet.has(email)));
+                renderContacts();
+            };
+
+            // التحكم بحالة التحميل على زر الإرسال
+            function setLoadingState(isLoading) {
+                submitBtn.disabled = isLoading;
+                if (isLoading) {
+                    btnText.textContent = 'جاري الإرسال...';
+                    btnIcon.classList.add('hidden');
+                    btnSpinner.classList.remove('hidden');
+                } else {
+                    btnText.textContent = 'إرسال الرسالة';
+                    btnIcon.classList.remove('hidden');
+                    btnSpinner.classList.add('hidden');
+                }
+            }
+
+            // إظهار نافذة الإثبات المنبثقة بعد الإرسال
+            function showProofModal(recipients, subject) {
+                const now = new Date();
+                proofCount.textContent = String(recipients.length);
+                proofRecipients.textContent = recipients.join(' ، ');
+                proofSubject.textContent = subject;
+                proofTimestamp.textContent = now.toLocaleString('ar-SA', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                proofModal.classList.remove('hidden');
+                confirmProofBtn.focus();
+            }
+
+            // إغلاق نافذة الإثبات وتفريغ النموذج
+            function handleConfirmProof() {
+                proofModal.classList.add('hidden');
+                form.reset();
+                selectedEmails.clear();
+                renderContacts();
+                showToast('تم تفريغ النموذج وجاهز لرسالة جديدة', 'success');
+            }
+
+            confirmProofBtn.addEventListener('click', handleConfirmProof);
+            closeProofModalBtn.addEventListener('click', handleConfirmProof);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!proofModal.classList.contains('hidden')) {
+                        handleConfirmProof();
+                    } else if (!addContactPanel.classList.contains('hidden')) {
+                        setAddContactPanelOpen(false);
+                    }
+                }
+            });
+
+            // التحقق من الحقول وإرسال الرسالة عبر Google Apps Script Web App
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const recipients = getAllTargetRecipients();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                clearError();
+
+                if (recipients.length === 0) {
+                    showError(
+                        'لم يتم تحديد أي مستلم',
+                        'يرجى اختيار بريد إلكتروني واحد على الأقل من البطاقات المحفوظة أو كتابة بريد إلكتروني صحيح.'
+                    );
+                    manualToInput.focus();
+                    return;
+                }
+
+                if (!subject || !message) {
+                    showError(
+                        'بيانات الرسالة غير مكتملة',
+                        'يرجى إدخال الموضوع ونص الرسالة قبل الإرسال.'
+                    );
+                    if (!subject) {
+                        document.getElementById('subject').focus();
+                    } else {
+                        document.getElementById('message').focus();
+                    }
+                    return;
+                }
+
+                setLoadingState(true);
+
+                try {
+                    const payload = {
+                        to: recipients.join(','),
+                        subject,
+                        body: message
+                    };
+
+                    const response = await fetch(WEB_APP_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const responseText = await response.text();
+                    let result = null;
+                    try {
+                        result = JSON.parse(responseText);
+                    } catch (_) {
+                        result = null;
+                    }
+
+                    if (result && result.status === 'error') {
+                        throw new Error(result.message || 'رفض الخادم إرسال الرسالة.');
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`فشل الاتصال بالخادم (رمز الحالة: ${response.status})`);
+                    }
+
+                    showProofModal(recipients, subject);
+                } catch (err) {
+                    showError(
+                        'تعذر إرسال الرسالة',
+                        err && err.message ? err.message : 'حدث خطأ أثناء الاتصال بخدمة الإرسال، حاول مرة أخرى.'
+                    );
+                } finally {
+                    setLoadingState(false);
+                }
+            });
+        });
+    </script>
+
+    <!-- تهيئة Firebase SDK (13.5.0) وربط مجموعة contacts في Firestore لمشروع mirsal-app-d77a2 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            onSnapshot,
+            addDoc,
+            setDoc,
+            doc,
+            deleteDoc,
+            getDocs,
+            writeBatch,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA8ASwVT7L7-io_-bzEful-IWnFwGtfqXU",
+            authDomain: "mirsal-app-d77a2.firebaseapp.com",
+            projectId: "mirsal-app-d77a2",
+            storageBucket: "mirsal-app-d77a2.firebasestorage.app",
+            messagingSenderId: "242737408899",
+            appId: "1:242737408899:web:d5257fe1eaa24ba5d4a4b6"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const contactsCollection = collection(db, "contacts");
+
+            // الاستماع اللحظي لتحديثات مجموعة contacts في Firestore
+            onSnapshot(
+                contactsCollection,
+                (snapshot) => {
+                    const list = snapshot.docs.map((docSnap) => {
+                        const data = docSnap.data() || {};
+                        return {
+                            id: docSnap.id,
+                            name: data.name ? String(data.name).trim() : "",
+                            email: data.email ? String(data.email).trim().toLowerCase() : "",
+                            createdAt: data.createdAt ? data.createdAt.toMillis?.() || 0 : 0
+                        };
+                    });
+
+                    list.sort((a, b) => a.createdAt - b.createdAt);
+
+                    if (typeof window.kauRenderFirebaseContacts === "function") {
+                        window.kauRenderFirebaseContacts(list);
+                    }
+                },
+                (error) => {
+                    console.error("Firestore contacts listener error:", error);
+                }
+            );
+
+            // واجهة إدارة جهات الاتصال في Firestore
+            window.mirsalFirebaseContacts = {
+                async addContact({ name, email }) {
+                    const normalizedEmail = String(email).trim().toLowerCase();
+                    const normalizedName = name ? String(name).trim() : "";
+
+                    const existingSnap = await getDocs(contactsCollection);
+                    const matchingDocs = existingSnap.docs.filter((d) => {
+                        const dEmail = (d.data()?.email || "").toString().trim().toLowerCase();
+                        return dEmail === normalizedEmail || d.id === normalizedEmail;
+                    });
+
+                    if (matchingDocs.length > 0) {
+                        const targetDoc = matchingDocs[0];
+                        await setDoc(
+                            doc(db, "contacts", targetDoc.id),
+                            {
+                                name: normalizedName || targetDoc.data()?.name || "",
+                                email: normalizedEmail,
+                                updatedAt: serverTimestamp()
+                            },
+                            { merge: true }
+                        );
+                    } else {
+                        await addDoc(contactsCollection, {
+                            name: normalizedName,
+                            email: normalizedEmail,
+                            createdAt: serverTimestamp()
+                        });
+                    }
+                },
+
+                async deleteContact(docId, email) {
+                    const normalizedEmail = email ? String(email).trim().toLowerCase() : "";
+                    if (docId && docId !== normalizedEmail) {
+                        await deleteDoc(doc(db, "contacts", docId));
+                    }
+                    const snap = await getDocs(contactsCollection);
+                    const deletions = snap.docs
+                        .filter((d) => {
+                            const dEmail = (d.data()?.email || "").toString().trim().toLowerCase();
+                            return d.id === docId || (normalizedEmail && dEmail === normalizedEmail);
+                        })
+                        .map((d) => deleteDoc(doc(db, "contacts", d.id)));
+                    await Promise.all(deletions);
+                },
+
+                async clearAllContacts() {
+                    const snap = await getDocs(contactsCollection);
+                    if (snap.empty) return;
+                    const batch = writeBatch(db);
+                    snap.docs.forEach((d) => {
+                        batch.delete(doc(db, "contacts", d.id));
+                    });
+                    await batch.commit();
+                }
+            };
+        } catch (err) {
+            console.error("Firebase initialization failed:", err);
+        }
+    </script>
+</body>
+</html>
