@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="مِرسال">
-    <title>MIRSAL</title>
+    <title>مِرسال</title>
     <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23F5FAF1'/%3E%3Cpath d='M124 46A58 58 0 1 0 114 134L137 140L130 116A58 58 0 0 0 132 82' fill='none' stroke='%232BB673' stroke-width='13.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='136' cy='48' r='10.5' fill='%2386C242'/%3E%3Cpath d='M138 68A58 58 0 0 1 139 118' fill='none' stroke='%2386C242' stroke-width='12.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23F5FAF1'/%3E%3Cpath d='M124 46A58 58 0 1 0 114 134L137 140L130 116A58 58 0 0 0 132 82' fill='none' stroke='%232BB673' stroke-width='13.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='136' cy='48' r='10.5' fill='%2386C242'/%3E%3Cpath d='M138 68A58 58 0 0 1 139 118' fill='none' stroke='%2386C242' stroke-width='12.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <script>
@@ -237,14 +237,8 @@
         }
 
         @keyframes modalPopIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.96) translateY(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .modal-pop {
@@ -252,36 +246,33 @@
         }
     </style>
 </head>
-<body class="dark min-h-[100dvh] flex items-center justify-center sm:py-6 font-sans text-[#E6F0EC] antialiased">
-
-    <main class="w-full max-w-[620px] bg-[#121E19]/95 backdrop-blur-md rounded-3xl shadow-[0_24px_54px_-16px_rgba(0,0,0,0.65),0_4px_16px_-4px_rgba(43,182,115,0.14)] border border-[#2BB673]/25 overflow-hidden my-auto">
-
-        <!-- ترويسة عصرية بهوية مِرسال MIRSAL (وضع داكن دائم) -->
-        <header class="bg-[#101B17]/95 border-b border-[#2BB673]/20 px-5 py-5 sm:px-7 sm:py-6 text-[#E6F0EC] relative overflow-hidden">
-            <div class="absolute -top-14 -right-12 w-44 h-44 bg-[#2BB673]/14 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-16 -left-10 w-44 h-44 bg-[#86C242]/12 rounded-full blur-2xl pointer-events-none"></div>
+<body class="min-h-screen flex items-center justify-center font-sans antialiased selection:bg-[#2BB673] selection:text-white">
+    <main class="w-full max-w-2xl rounded-3xl border shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] overflow-hidden my-auto">
+        <!-- ترويسة مِرسال MIRSAL -->
+        <header class="px-5 py-4 sm:px-7 sm:py-5 border-b relative">
             <div class="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-l from-[#2BB673]/75 via-[#86C242]/80 to-[#2BB673]/75"></div>
-
-            <div class="flex items-center justify-between gap-3 text-right relative z-10">
-                <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <!-- أيقونة مِرسال المطابقة للهوية -->
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#F5FAF1] border border-[#2BB673]/35 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
-                        <svg viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="أيقونة مِرسال">
-                            <rect width="180" height="180" fill="#F5FAF1"/>
-                            <path d="M124 46A58 58 0 1 0 114 134L137 140L130 116A58 58 0 0 0 132 82" stroke="#2BB673" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="136" cy="48" r="10.5" fill="#86C242"/>
-                            <path d="M138 68A58 58 0 0 1 139 118" stroke="#86C242" stroke-width="12.5" stroke-linecap="round"/>
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <!-- أيقونة مِرسال -->
+                    <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-[#F5FAF1] border border-[#86C242]/50 shadow-md flex items-center justify-center shrink-0 p-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" class="w-full h-full" aria-hidden="true">
+                            <path d="M124 46A58 58 0 1 0 114 134L137 140L130 116A58 58 0 0 0 132 82" fill="none" stroke="#2BB673" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="136" cy="48" r="11" fill="#86C242"/>
+                            <path d="M138 68A58 58 0 0 1 139 118" fill="none" stroke="#86C242" stroke-width="13" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D8EADF] bg-[#172620] border border-[#2BB673]/35 px-2.5 py-0.5 rounded-full mb-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#86C242]"></span>
-                            <span>MIRSAL</span>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight truncate">مِرسال</h1>
+                            <span dir="ltr" class="px-2 py-0.5 text-[10px] sm:text-xs font-bold tracking-widest rounded-full bg-[#2BB673]/15 text-[#2BB673] border border-[#2BB673]/30">MIRSAL</span>
                         </div>
-                        <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug truncate">مِرسال</h1>
-                        <p class="text-xs sm:text-sm font-medium text-[#B9CFC5] truncate">رسائلك الجامعية في مكان واحد.</p>
+                        <p class="text-xs sm:text-sm text-[#9BB8AC] mt-0.5 truncate">رسائلك الجامعية في مكان واحد.</p>
                     </div>
                 </div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#13211C] text-[#86C242] border border-[#2BB673]/30 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-[#2BB673] animate-pulse"></span>
+                    <span>متصل</span>
+                </span>
             </div>
         </header>
 
@@ -400,7 +391,7 @@
                             inputmode="email"
                             autocapitalize="none"
                             autocorrect="off"
-                            placeholder="أكتب بريداً إلكترونياً"
+                            placeholder="اكتب بريداً إلكترونيا"
                             class="w-full min-h-[48px] pr-11 pl-4 py-3 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-left text-[#26333D] focus:ring-2 focus:ring-[#2BB673]/20 focus:border-[#2BB673] outline-none transition-all placeholder:text-slate-400 placeholder:text-right"
                         >
                     </div>
@@ -430,15 +421,47 @@
 
                     <!-- حقل نص الرسالة -->
                     <div>
-                        <label for="message" class="block text-sm font-bold text-[#26333D] mb-1.5">نص الرسالة</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="5"
-                            required
-                            placeholder="اكتب محتوى الرسالة هنا..."
-                            class="w-full p-3.5 sm:p-4 bg-[#F5FAF1]/65 border border-slate-200 rounded-xl text-base text-[#26333D] leading-relaxed focus:bg-white focus:ring-2 focus:ring-[#2BB673]/20 focus:border-[#2BB673] outline-none transition-all resize-y min-h-[135px] placeholder:text-slate-400"
-                        ></textarea>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <label for="message" class="block text-sm font-bold text-[#26333D]">نص الرسالة</label>
+                            <span id="attachmentsCountBadge" class="hidden px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-[#2BB673]/15 text-[#2BB673] border border-[#2BB673]/30">
+                                0 مرفق
+                            </span>
+                        </div>
+                        <div class="rounded-xl bg-[#0F1A16] border border-[#2BB673]/25 focus-within:border-[#2BB673] focus-within:ring-2 focus-within:ring-[#2BB673]/20 transition-all overflow-hidden">
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                required
+                                placeholder="اكتب محتوى الرسالة هنا..."
+                                class="w-full p-3.5 sm:p-4 bg-transparent !border-0 text-base text-[#F2F8F5] leading-relaxed outline-none resize-y min-h-[135px] placeholder:text-[#7E9A8E]"
+                            ></textarea>
+
+                            <!-- منطقة معاينة الملفات والصور المرفقة -->
+                            <div id="attachmentsPreview" class="hidden px-3.5 pb-2.5 flex flex-wrap gap-2"></div>
+
+                            <!-- شريط زر إضافة الملفات أو الصور داخل مربع الرسالة -->
+                            <div class="px-3 py-2 border-t border-[#2BB673]/20 bg-[#13211C]/90 flex flex-wrap items-center justify-between gap-2">
+                                <input
+                                    type="file"
+                                    id="messageAttachmentsInput"
+                                    multiple
+                                    accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip"
+                                    class="hidden"
+                                >
+                                <button
+                                    type="button"
+                                    id="addAttachmentBtn"
+                                    class="btn-interactive min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#182A24] hover:bg-[#2BB673] text-[#DCECE4] hover:text-white border border-[#2BB673]/35 text-xs font-bold flex items-center gap-2 cursor-pointer touch-manipulation"
+                                >
+                                    <svg class="w-4 h-4 text-[#86C242]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                                    </svg>
+                                    <span>إضافة ملفات أو صور</span>
+                                </button>
+                                <span id="attachmentsCountLabel" class="text-[11px] text-[#9BB8AC] font-medium">بدون مرفقات</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -534,6 +557,11 @@
                         <p id="proofSubject" class="font-bold text-[#26333D] break-words"></p>
                     </div>
 
+                    <div id="proofAttachmentsRow" class="hidden space-y-1 border-b border-slate-200/80 pb-2.5">
+                        <span class="text-[#26333D]/70 font-semibold block">المرفقات (<span id="proofAttachmentsCount">0</span>):</span>
+                        <p id="proofAttachmentsList" dir="ltr" class="font-semibold text-[#E6F0EC] text-xs text-left break-words"></p>
+                    </div>
+
                     <div class="flex items-center justify-between pt-0.5">
                         <span class="text-[#26333D]/70 font-semibold">وقت الإرسال:</span>
                         <span id="proofTimestamp" dir="ltr" class="font-bold text-[#229A60] text-xs sm:text-sm"></span>
@@ -595,8 +623,19 @@
             const savedContactsList = document.getElementById('savedContactsList');
             const manualToInput = document.getElementById('to');
 
+            const addAttachmentBtn = document.getElementById('addAttachmentBtn');
+            const messageAttachmentsInput = document.getElementById('messageAttachmentsInput');
+            const attachmentsPreview = document.getElementById('attachmentsPreview');
+            const attachmentsCountLabel = document.getElementById('attachmentsCountLabel');
+            const attachmentsCountBadge = document.getElementById('attachmentsCountBadge');
+            const proofAttachmentsRow = document.getElementById('proofAttachmentsRow');
+            const proofAttachmentsCount = document.getElementById('proofAttachmentsCount');
+            const proofAttachmentsList = document.getElementById('proofAttachmentsList');
+
+            const MAX_TOTAL_ATTACHMENT_BYTES = 10 * 1024 * 1024;
             let savedContacts = [];
             let selectedEmails = new Set();
+            let attachedFiles = [];
             let toastTimer = null;
 
             // التحقق من صحة صيغة البريد الإلكتروني
@@ -604,34 +643,161 @@
                 return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
             }
 
-            // إظهار وإخفاء شريط إشعارات الحالة
-            function showToast(message, type = 'success') {
-                if (!statusToast || !statusToastText) return;
-                clearTimeout(toastTimer);
-                statusToastText.textContent = message;
-                statusToast.classList.remove(
-                    'hidden',
-                    'bg-emerald-50',
-                    'border-emerald-200',
-                    'text-emerald-900',
-                    'bg-amber-50',
-                    'border-amber-200',
-                    'text-amber-900'
-                );
-                if (type === 'warning') {
-                    statusToast.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
-                } else {
-                    statusToast.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
-                }
-                toastTimer = setTimeout(() => {
-                    statusToast.classList.add('hidden');
-                }, 3500);
+            // تنسيق حجم الملف للعرض المقروء
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return `${bytes} B`;
+                if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+                return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
             }
 
-            if (dismissToastBtn) {
-                dismissToastBtn.addEventListener('click', () => {
-                    clearTimeout(toastTimer);
+            // عرض إشعار حالة مؤقت أسفل النموذج
+            function showToast(message, type = 'success') {
+                if (!statusToast || !statusToastText) return;
+                if (toastTimer) clearTimeout(toastTimer);
+
+                statusToastText.textContent = message;
+                statusToast.className = [
+                    'mt-4 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-200',
+                    type === 'warning'
+                        ? 'bg-amber-950/80 border-amber-500/40 text-amber-200'
+                        : 'bg-[#13261E] border-[#2BB673]/45 text-[#BCE8D2]'
+                ].join(' ');
+                statusToast.classList.remove('hidden');
+
+                toastTimer = setTimeout(() => {
                     statusToast.classList.add('hidden');
+                }, 3200);
+            }
+
+            if (dismissToastBtn && statusToast) {
+                dismissToastBtn.addEventListener('click', () => {
+                    statusToast.classList.add('hidden');
+                });
+            }
+
+            // قراءة الملف كـ Base64 لإرفاقه مع الرسالة
+            function readFileAsBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const result = String(reader.result || '');
+                        const base64 = result.includes(',') ? result.split(',')[1] : result;
+                        const isImage = Boolean(file.type && file.type.startsWith('image/'));
+                        resolve({
+                            name: file.name,
+                            mimeType: file.type || 'application/octet-stream',
+                            size: file.size,
+                            isImage,
+                            data: base64,
+                            previewUrl: isImage ? result : ''
+                        });
+                    };
+                    reader.onerror = () => reject(new Error(`تعذر قراءة الملف: ${file.name}`));
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // رسم معاينة الملفات والصور المرفقة داخل مربع الرسالة
+            function renderAttachments() {
+                if (!attachmentsPreview || !attachmentsCountLabel) return;
+
+                if (attachedFiles.length === 0) {
+                    attachmentsPreview.classList.add('hidden');
+                    attachmentsPreview.innerHTML = '';
+                    attachmentsCountLabel.textContent = 'بدون مرفقات';
+                    if (attachmentsCountBadge) attachmentsCountBadge.classList.add('hidden');
+                    return;
+                }
+
+                attachmentsPreview.classList.remove('hidden');
+                attachmentsPreview.innerHTML = '';
+                attachmentsCountLabel.textContent = `المرفقات: ${attachedFiles.length}`;
+                if (attachmentsCountBadge) {
+                    attachmentsCountBadge.textContent = `${attachedFiles.length} مرفق`;
+                    attachmentsCountBadge.classList.remove('hidden');
+                }
+
+                attachedFiles.forEach((item, index) => {
+                    const badge = document.createElement('div');
+                    badge.className = 'flex items-center gap-2 bg-[#162721] border border-[#2BB673]/35 rounded-xl px-2.5 py-1.5 text-xs text-[#E6F0EC] max-w-full';
+
+                    if (item.previewUrl) {
+                        const thumb = document.createElement('img');
+                        thumb.src = item.previewUrl;
+                        thumb.alt = item.name;
+                        thumb.className = 'w-7 h-7 rounded-lg object-cover shrink-0 border border-[#2BB673]/30';
+                        badge.appendChild(thumb);
+                    } else {
+                        const icon = document.createElement('span');
+                        icon.className = 'w-7 h-7 rounded-lg bg-[#2BB673]/20 text-[#86C242] flex items-center justify-center font-bold text-[10px] shrink-0';
+                        icon.textContent = 'FILE';
+                        badge.appendChild(icon);
+                    }
+
+                    const infoWrap = document.createElement('div');
+                    infoWrap.className = 'min-w-0 flex-1';
+
+                    const nameSpan = document.createElement('p');
+                    nameSpan.dir = 'ltr';
+                    nameSpan.className = 'font-bold truncate max-w-[160px] sm:max-w-[210px] text-left';
+                    nameSpan.textContent = item.name;
+
+                    const sizeSpan = document.createElement('p');
+                    sizeSpan.dir = 'ltr';
+                    sizeSpan.className = 'text-[10px] text-[#9BB8AC] text-left';
+                    sizeSpan.textContent = formatFileSize(item.size);
+
+                    infoWrap.appendChild(nameSpan);
+                    infoWrap.appendChild(sizeSpan);
+                    badge.appendChild(infoWrap);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.className = 'w-6 h-6 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 flex items-center justify-center font-bold shrink-0 cursor-pointer';
+                    removeBtn.setAttribute('aria-label', `إزالة ${item.name}`);
+                    removeBtn.textContent = '✕';
+                    removeBtn.addEventListener('click', () => {
+                        attachedFiles.splice(index, 1);
+                        renderAttachments();
+                    });
+                    badge.appendChild(removeBtn);
+
+                    attachmentsPreview.appendChild(badge);
+                });
+            }
+
+            if (addAttachmentBtn && messageAttachmentsInput) {
+                addAttachmentBtn.addEventListener('click', () => {
+                    messageAttachmentsInput.click();
+                });
+
+                messageAttachmentsInput.addEventListener('change', async (e) => {
+                    const files = Array.from(e.target.files || []);
+                    if (files.length === 0) return;
+
+                    clearError();
+                    const currentTotal = attachedFiles.reduce((sum, f) => sum + f.size, 0);
+                    const incomingTotal = files.reduce((sum, f) => sum + f.size, 0);
+
+                    if (currentTotal + incomingTotal > MAX_TOTAL_ATTACHMENT_BYTES) {
+                        showError(
+                            'حجم المرفقات كبير جداً',
+                            'الحد الأقصى لإجمالي الملفات والصور المرفقة هو 10 ميجابايت.'
+                        );
+                        messageAttachmentsInput.value = '';
+                        return;
+                    }
+
+                    try {
+                        const encoded = await Promise.all(files.map(readFileAsBase64));
+                        attachedFiles.push(...encoded);
+                        renderAttachments();
+                        showToast(`تم إرفاق ${files.length} ملف بنجاح`, 'success');
+                    } catch (err) {
+                        showError('تعذر إرفاق الملف', err && err.message ? err.message : 'حدث خطأ أثناء تحميل الملف.');
+                    } finally {
+                        messageAttachmentsInput.value = '';
+                    }
                 });
             }
 
@@ -967,12 +1133,21 @@
             }
 
             // عرض نافذة إثبات الإرسال بعد نجاح الإرسال عبر Google Apps Script
-            function showProofModal(recipients, subject) {
+            function showProofModal(recipients, subject, sentAttachments = []) {
                 if (!proofModal) return;
                 const list = Array.isArray(recipients) ? recipients : [recipients];
                 if (proofCount) proofCount.textContent = String(list.length);
                 if (proofRecipients) proofRecipients.textContent = list.join(', ');
                 if (proofSubject) proofSubject.textContent = subject || '';
+                if (proofAttachmentsRow && proofAttachmentsCount && proofAttachmentsList) {
+                    if (sentAttachments.length > 0) {
+                        proofAttachmentsRow.classList.remove('hidden');
+                        proofAttachmentsCount.textContent = String(sentAttachments.length);
+                        proofAttachmentsList.textContent = sentAttachments.map((f) => f.name).join(' ، ');
+                    } else {
+                        proofAttachmentsRow.classList.add('hidden');
+                    }
+                }
                 if (proofTimestamp) {
                     proofTimestamp.textContent = new Date().toLocaleString('ar-SA', {
                         dateStyle: 'medium',
@@ -988,6 +1163,8 @@
                 document.getElementById('subject').value = '';
                 document.getElementById('message').value = '';
                 manualToInput.value = '';
+                attachedFiles = [];
+                renderAttachments();
                 renderContacts();
                 showToast('تم تفريغ حقول الرسالة وبقاء الإيميلات المحفوظة ثابتة', 'success');
             }
@@ -1040,11 +1217,20 @@
                 setLoadingState(true);
 
                 try {
+                    const currentAttachments = [...attachedFiles];
                     const payload = {
                         to: recipients.join(','),
                         subject,
                         body: message
                     };
+
+                    if (currentAttachments.length > 0) {
+                        payload.attachments = currentAttachments.map(({ name, mimeType, data }) => ({
+                            name,
+                            mimeType,
+                            data
+                        }));
+                    }
 
                     const response = await fetch(WEB_APP_URL, {
                         method: 'POST',
@@ -1070,7 +1256,7 @@
                         throw new Error(`فشل الاتصال بالخادم (رمز الحالة: ${response.status})`);
                     }
 
-                    showProofModal(recipients, subject);
+                    showProofModal(recipients, subject, currentAttachments);
                 } catch (err) {
                     showError(
                         'تعذر إرسال الرسالة',
